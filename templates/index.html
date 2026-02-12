@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Donation App - Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff4d6d, #ff758c);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+      color: #e63946;
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    table th {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    table tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    .empty-message {
+      color: #555;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #ff4d6d;
+      color: white;
+      margin-top: 40px;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+
+    .btn {
+      background: #e63946;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #ff4d6d;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>❤️ Blood Donation App</h1>
+    <nav>
+      <a href="/search">🔍 Search Donors</a>
+      <a href="/sos">🚨 SOS Request</a>
+      <a href="/register_blood">🩸 Register Blood Stock</a>
+      <a href="/register_donar">🙋 Register Donor</a> 
+      <a href="/logout">🚪 Logout</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- Available Blood Stock -->
+<div class="card">
+  <h2>🩸 Available Blood Stock</h2>
+  {% if donors and donors|length > 0 %}
+    <table>
+      <tr>
+        <th> Name</th>
+        <th>Blood Group</th>
+        <th>Location</th>
+        <th>Contact</th>
+      </tr>
+      {% for donor in donors %}
+      <tr>
+        <td>{{ donor.name }}</td>
+        <td>{{ donor.blood_group }}</td>
+        <td>{{ donor.location }}</td>
+        <td>{{ donor.contact }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p class="empty-message">No donors registered yet.</p>
+  {% endif %}
+</div>
+
+    <!-- Register Donor Section -->
+    <div class="card">
+      <h2>🙋 Become a Donor</h2>
+      <p>Register yourself as a blood donor so others can find and contact you in emergencies.</p>
+      <a href="{{ url_for('register_donar') }}" class="btn">➕ Register as Donor</a>
+    </div>
+  </div>
+
+  
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Donors</title>
+</head>
+<body>
+    <h1>Registered Donors</h1>
+
+    {% if donors %}
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Blood Group</th>
+                <th>Hospital</th>
+                <th>Location</th>
+                <th>Contact</th>
+            </tr>
+            {% for donor in donors %}
+            <tr>
+                <td>{{ donor.name }}</td>
+                <td>{{ donor.blood_group }}</td>
+                <td>{{ donor.hospital }}</td>
+                <td>{{ donor.location }}</td>
+                <td>{{ donor.contact }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No donors registered yet.</p>
+    {% endif %}
+</body>
+</html>
